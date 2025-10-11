@@ -1,0 +1,5 @@
+{"properties": [{
+  "name": "attendance.total-days",
+  "type": "java.lang.String",
+  "description": "A description for 'attendance.total-days'"
+}]}

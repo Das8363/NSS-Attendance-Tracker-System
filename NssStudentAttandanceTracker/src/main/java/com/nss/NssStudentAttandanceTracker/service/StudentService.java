@@ -1,20 +1,15 @@
 package com.nss.NssStudentAttandanceTracker.service;
 
 import java.util.List;
-
 import com.nss.NssStudentAttandanceTracker.model.Student;
 
 public interface StudentService {
+	void saveStudentDetails(Student student);
 
-	public void saveStudentDetails(Student student);
+	List<Student> viewAllData();
 
-	public List<Student> viewAllData();
+	void updateAttendance(int sId, String attend);
 
-	List<Student> AllData(Student st);
-
-	List<Student> viewAllData(Student st);
-	
-		
-
+	void updateAttendanceBulk(List<Student> students);
 
 }

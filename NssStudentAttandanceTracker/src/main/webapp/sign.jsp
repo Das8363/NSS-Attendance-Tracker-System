@@ -195,6 +195,22 @@ footer {
 							type="text" id="interest" class="form-control" name="sIntrest"
 							placeholder="e.g. Cleanliness, Plantation" required>
 					</div>
+					<!-- Blood Group -->
+					<div class="mb-3">
+					    <label for="bloodGroup" class="form-label">Blood Group</label>
+					    <select id="bloodGroup" class="form-select" name="sBloodGroup" required>
+					        <option value="">Select Blood Group</option>
+					        <option value="A+">A+</option>
+					        <option value="A-">A-</option>
+					        <option value="B+">B+</option>
+					        <option value="B-">B-</option>
+					        <option value="O+">O+</option>
+					        <option value="O-">O-</option>
+					        <option value="AB+">AB+</option>
+					        <option value="AB-">AB-</option>
+					    </select>
+					</div>
+
 
 					<!-- Address -->
 					<div class="mb-3">
@@ -217,5 +233,7 @@ footer {
 	<!-- Bootstrap JS -->
 	<script
 		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+		
+
 </body>
 </html>

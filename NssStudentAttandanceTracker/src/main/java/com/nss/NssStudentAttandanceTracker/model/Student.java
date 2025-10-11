@@ -1,76 +1,56 @@
 package com.nss.NssStudentAttandanceTracker.model;
 
+import jakarta.persistence.*;
+import java.time.LocalDate;
 
-
-import java.util.List;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-//@Setter
-//@Getter
-//@AllArgsConstructor
-//@NoArgsConstructor
 @Entity
+@Table(name = "StudentData")
 public class Student {
+
 	@Id
-	@GeneratedValue(strategy = GenerationType.TABLE)
-	private int sId;
+	@GeneratedValue(strategy = GenerationType.IDENTITY) // MySQL AUTO_INCREMENT friendly
+	@Column(name = "s_id")
+	private Integer sId;
+
+	@Column(name = "s_name")
 	private String sName;
+
+	@Column(name = "s_email")
 	private String sEmail;
+
+	@Column(name = "s_education")
 	private String sEducation;
-	private long sMobileNo;
+
+	@Column(name = "s_mobile_no", unique = true)
+	private Long sMobileNo;
+
+	@Column(name = "s_intrest")
 	private String sIntrest;
+
+	@Column(name = "s_address")
 	private String sAddress;
+
+	@Column(name = "attend")
 	private String attend;
-	private int daysofAttend;
-	private double attendancePercentage;
-	
-	
 
+	@Column(name = "daysof_attend")
+	private Integer daysofAttend = 0;
 
-	
-	public int getDaysofAttend() {
-		return daysofAttend;
-	}
+	@Column(name = "attendance_percentage")
+	private Double attendancePercentage = 0.0;
 
-	public void setDaysofAttend(int daysofAttend) {
-		this.daysofAttend = daysofAttend;
-	}
+	@Column(name = "last_attendance_date")
+	private LocalDate lastAttendanceDate;
+	private String sBloodGroup;
+	private static final int TOTAL_DAYS = 80;
 
-	public double getAttendancePercentage() {
-		return attendancePercentage;
-	}
+	// getters / setters
 
-	public void setAttendancePercentage(double attendancePercentage) {
-		this.attendancePercentage = attendancePercentage;
-	}
-
-	public String getAttend() {
-		return attend;
-	}
-
-	public void setAttend(String attend) {
-		this.attend = attend;
-	}
-
-	public int getDaysOfAttend() {
-		return daysofAttend;
-	}
-
-
-
-	public int getsId() {
+	public Integer getsId() {
 		return sId;
 	}
 
-	public void setsId(int sId) {
+	public void setsId(Integer sId) {
 		this.sId = sId;
 	}
 
@@ -98,11 +78,11 @@ public class Student {
 		this.sEducation = sEducation;
 	}
 
-	public long getsMobileNo() {
+	public Long getsMobileNo() {
 		return sMobileNo;
 	}
 
-	public void setsMobileNo(long sMobileNo) {
+	public void setsMobileNo(Long sMobileNo) {
 		this.sMobileNo = sMobileNo;
 	}
 
@@ -120,6 +100,50 @@ public class Student {
 
 	public void setsAddress(String sAddress) {
 		this.sAddress = sAddress;
+	}
+
+	public String getAttend() {
+		return attend;
+	}
+
+	public void setAttend(String attend) {
+		this.attend = attend;
+	}
+
+	public Integer getDaysofAttend() {
+		return daysofAttend;
+	}
+
+	public void setDaysofAttend(Integer daysofAttend) {
+		this.daysofAttend = daysofAttend;
+	}
+
+	public Double getAttendancePercentage() {
+		return attendancePercentage;
+	}
+
+	public void setAttendancePercentage(Double attendancePercentage) {
+		this.attendancePercentage = attendancePercentage;
+	}
+
+	public LocalDate getLastAttendanceDate() {
+		return lastAttendanceDate;
+	}
+
+	public void setLastAttendanceDate(LocalDate lastAttendanceDate) {
+		this.lastAttendanceDate = lastAttendanceDate;
+	}
+
+	public int getTotalDays() {
+		return TOTAL_DAYS;
+	}
+
+	public String getsBloodGroup() {
+		return sBloodGroup;
+	}
+
+	public void setsBloodGroup(String sBloodGroup) {
+		this.sBloodGroup = sBloodGroup;
 	}
 
 }
