@@ -9,42 +9,19 @@ public class Student {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY) // MySQL AUTO_INCREMENT friendly
-	@Column(name = "s_id")
 	private Integer sId;
-
-	@Column(name = "s_name")
 	private String sName;
-
-	@Column(name = "s_email")
 	private String sEmail;
-
-	@Column(name = "s_education")
 	private String sEducation;
-
-	@Column(name = "s_mobile_no", unique = true)
 	private Long sMobileNo;
-
-	@Column(name = "s_intrest")
 	private String sIntrest;
-
-	@Column(name = "s_address")
 	private String sAddress;
-
-	@Column(name = "attend")
 	private String attend;
-
-	@Column(name = "daysof_attend")
 	private Integer daysofAttend = 0;
-
-	@Column(name = "attendance_percentage")
 	private Double attendancePercentage = 0.0;
-
-	@Column(name = "last_attendance_date")
 	private LocalDate lastAttendanceDate;
 	private String sBloodGroup;
 	private static final int TOTAL_DAYS = 80;
-
-	// getters / setters
 
 	public Integer getsId() {
 		return sId;
@@ -134,16 +111,16 @@ public class Student {
 		this.lastAttendanceDate = lastAttendanceDate;
 	}
 
-	public int getTotalDays() {
-		return TOTAL_DAYS;
-	}
-
 	public String getsBloodGroup() {
 		return sBloodGroup;
 	}
 
 	public void setsBloodGroup(String sBloodGroup) {
 		this.sBloodGroup = sBloodGroup;
+	}
+
+	public static int getTotalDays() {
+		return TOTAL_DAYS;
 	}
 
 }

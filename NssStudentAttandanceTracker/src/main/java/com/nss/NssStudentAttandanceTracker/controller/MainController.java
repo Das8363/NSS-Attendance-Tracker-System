@@ -23,73 +23,6 @@ public class MainController {
 	@Autowired
 	private StudentService ss;
 
-	@GetMapping("/adminlogin")
-	public String showAdminLogin() {
-		return "adminlogin";
-	}
-
-	@PostMapping("/adminlogin")
-	public String onAdminLogin(@RequestParam String username, @RequestParam String password, HttpSession session,
-			Model m) {
-		if ("Admin".equals(username) && "Admin".equals(password)) {
-			session.setAttribute("adminLoggedIn", true);
-			List<Student> list = ss.viewAllData();
-			m.addAttribute("data", list);
-			return "details";
-		} else {
-			m.addAttribute("login_fail", "Enter valid details.");
-			return "adminlogin";
-		}
-	}
-
-	@RequestMapping("/sign")
-	public String saveStudent(@ModelAttribute Student student) {
-		ss.saveStudentDetails(student);
-		return "home";
-	}
-
-	// Logout
-	@GetMapping("/logout")
-	public String logout(HttpSession session) {
-		session.invalidate();
-		return "redirect:/adminlogin";
-	}
-
-	// Details page
-	@GetMapping("/details")
-	public String showAllData(Model m, HttpSession session) {
-		if (session.getAttribute("adminLoggedIn") == null) {
-			return "redirect:/adminlogin";
-		}
-		List<Student> list = ss.viewAllData();
-		m.addAttribute("data", list);
-		return "details";
-	}
-
-	// Attendance page
-	@GetMapping("/attendance")
-	public String showAttendancePage(Model m, HttpSession session) {
-		if (session.getAttribute("adminLoggedIn") == null) {
-			return "redirect:/adminlogin";
-		}
-		List<Student> students = ss.viewAllData();
-		m.addAttribute("data", students);
-		return "attendance";
-	}
-
-	// Save bulk attendance (Spring MVC can bind list of students directly)
-
-	@PostMapping("/attendance/save")
-	public String saveAttendance(@ModelAttribute("form") StudentListForm form, HttpSession session) {
-		if (session.getAttribute("adminLoggedIn") == null) {
-			return "redirect:/adminlogin";
-		}
-
-		List<Student> students = form.getStudents();
-		ss.updateAttendanceBulk(students);
-		return "redirect:/details";
-	}
-
 	// ================== Home Page ==================
 	@GetMapping({ "/", "/home", "/home.jsp" })
 	public String showHomePage() {
@@ -108,16 +41,65 @@ public class MainController {
 		return "faculty";
 	}
 
-	// ================== Certificate Page ==================
-	@GetMapping("/certificate")
-	public String showCertificatePage(Model model, HttpSession session) {
+//==============Adminlogin page====================
+	@GetMapping("/adminlogin")
+	public String showAdminLogin() {
+		return "adminlogin";
+	}
+
+//=============Details page =====================
+	@PostMapping("/adminlogin")
+	public String onAdminLogin(@RequestParam String username, @RequestParam String password, HttpSession session,
+			Model m) {
+		if ("Admin".equals(username) && "Admin".equals(password)) {
+			session.setAttribute("adminLoggedIn", true);
+			List<Student> list = ss.viewAllData();
+			m.addAttribute("data", list);
+			return "details";
+		} else {
+			m.addAttribute("login_fail", "Enter valid details.");
+			return "adminlogin";
+		}
+	}
+
+	// ===============Details page save data in database and then show on
+	// UI====================
+	@GetMapping("/details")
+	public String showAllData(Model m, HttpSession session) {
 		if (session.getAttribute("adminLoggedIn") == null) {
 			return "redirect:/adminlogin";
 		}
-		// Get all students for dropdown
 		List<Student> list = ss.viewAllData();
-		model.addAttribute("students", list);
-		return "certificate";
+		m.addAttribute("data", list);
+		return "details";
+	}
+
+//	===================After Registration save data on database redirect on Home page ==============
+
+	@RequestMapping("/sign")
+	public String saveStudent(@ModelAttribute Student student) {
+		ss.saveStudentDetails(student);
+		return "home";
+	}
+
+	// After logout redirect on adminlogin page==================
+	@GetMapping("/logout")
+	public String logout(HttpSession session) {
+		session.invalidate();
+		return "redirect:/adminlogin";
+	}
+
+	// Save bulk attendance (Spring MVC can bind list of students directly)
+
+	@PostMapping("/attendance/save")
+	public String saveAttendance(@ModelAttribute("form") StudentListForm form, HttpSession session) {
+		if (session.getAttribute("adminLoggedIn") == null) {
+			return "redirect:/adminlogin";
+		}
+
+		List<Student> students = form.getStudents();
+		ss.updateAttendanceBulk(students);
+		return "redirect:/details";
 	}
 
 	@PostMapping("/certificate")
@@ -126,7 +108,7 @@ public class MainController {
 			return "redirect:/adminlogin";
 		}
 
-		// Fetch student by ID
+		// Fetch student by ID for certificate
 		List<Student> list = ss.viewAllData();
 		model.addAttribute("students", list); // keep dropdown list
 
@@ -136,6 +118,18 @@ public class MainController {
 			model.addAttribute("selectedStudent", selectedStudent);
 		}
 
+		return "certificate";
+	}
+
+	// ================== Certificate Page ==================
+	@GetMapping("/certificate")
+	public String showCertificatePage(Model model, HttpSession session) {
+		if (session.getAttribute("adminLoggedIn") == null) {
+			return "redirect:/adminlogin";
+		}
+		// Get all students for dropdown
+		List<Student> list = ss.viewAllData();
+		model.addAttribute("students", list);
 		return "certificate";
 	}
 
